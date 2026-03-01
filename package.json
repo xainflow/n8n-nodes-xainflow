@@ -1,0 +1,50 @@
+{
+  "name": "n8n-nodes-xainflow",
+  "version": "0.1.0",
+  "description": "n8n community node for Xainflow - AI image/video generation, AI tools, and workflow automation",
+  "license": "MIT",
+  "homepage": "https://xainflow.com",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "xainflow",
+    "ai",
+    "image-generation",
+    "video-generation"
+  ],
+  "author": {
+    "name": "Xainflow",
+    "email": "hello@xainflow.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xainflow/n8n-nodes-xainflow.git"
+  },
+  "main": "dist/nodes/Xainflow/Xainflow.node.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "lint": "eslint nodes credentials --ext .ts",
+    "lint:fix": "eslint nodes credentials --ext .ts --fix",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/XainflowApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Xainflow/Xainflow.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
